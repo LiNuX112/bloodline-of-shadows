@@ -1,0 +1,19 @@
+# Abaikan file & folder berat (Aset 3D, Gambar, Audio, Blueprint)
+Content/
+
+# Abaikan file system dan cache Unreal Engine
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vscode/
+.vs/
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+*.sln
+*.suo
+*.xcodeproj
+*.xcworkspace
