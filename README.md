@@ -9,6 +9,11 @@
 3. **Sistem Progresi Karakter:** Pemain dapat menaikkan level, membuka *skill* baru, dan melakukan *upgrade* senjata di Blacksmith.
 4. **Eksplorasi & Quest:** Fitur Misi dari NPC Seeker, sistem *Looting*, dan *Save Point* menggunakan Api Unggun (*Campfire*).
 
+## 📥 Unduh & Mainkan Game (Playable Build)
+Karena ukuran *file build* game yang sangat besar (~8 GB), hasil *export/build* game tidak disertakan langsung di repositori Github ini. 
+Anda dapat mengunduh game yang sudah siap main (*Playable Windows Build*) melalui tautan Google Drive berikut:
+> **[🔗 Download Game (Google Drive) - KLIK DI SINI]((GANTI_DENGAN_LINK_GOOGLE_DRIVE_ANDA_NANTI))**
+
 ## 🎮 Panduan Penggunaan (Cara Bermain)
 1. Buka file *Executable* (contoh: `Slash.exe`) yang telah di-*build* (dikemas) untuk sistem operasi Windows.
 2. Di **Main Menu**, pilih **New Game** untuk memulai petualangan baru.
