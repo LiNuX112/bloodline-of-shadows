@@ -12,7 +12,7 @@
 ## 📥 Unduh & Mainkan Game (Playable Build)
 Karena ukuran *file build* game yang sangat besar (~8 GB), hasil *export/build* game tidak disertakan langsung di repositori Github ini. 
 Anda dapat mengunduh game yang sudah siap main (*Playable Windows Build*) melalui tautan Google Drive berikut:
-> **[🔗 Download Game (Google Drive) - KLIK DI SINI]((GANTI_DENGAN_LINK_GOOGLE_DRIVE_ANDA_NANTI))**
+> **[🔗 Download Game (Google Drive) - KLIK DI SINI]((https://drive.google.com/drive/folders/1SlXV4_i_Ok62yisecdwkbQJUWEHpq7mv?usp=drive_link))**
 
 ## 🎮 Panduan Penggunaan (Cara Bermain)
 1. Buka file *Executable* (contoh: `Slash.exe`) yang telah di-*build* (dikemas) untuk sistem operasi Windows.
@@ -23,24 +23,20 @@ Anda dapat mengunduh game yang sudah siap main (*Playable Windows Build*) melalu
 6. Dekati **Campfire** lalu tekan **(F)** untuk menyimpan permainan (*Save*).
 7. Gunakan mikrofon dan sebutkan nama sihir (contoh: "Fireball") untuk menyerang dengan sihir. Pastikan mengatur sensitivitas mic di menu **Settings (P)** jika diperlukan.
 
-## 🐳 Panduan Menjalankan Aplikasi Menggunakan Docker
-> **Catatan Teknis:** *Bloodline of Shadows* adalah aplikasi *game desktop 3D* bersistem operasi Windows. Penggunaan Docker pada proyek ini dikonfigurasikan khusus untuk menjalankan *Dedicated Server* / Distribusi File, bukan untuk *rendering* grafis langsung (karena keterbatasan GUI pada *container* standar).
+## 🗂️ Struktur Kode Utama (Penjelasan Program)
+Sesuai dengan tujuan pengembangan dan fokus penelitian, berikut adalah lokasi file program (*Source Code* C++) inti yang mengatur sistem NPC dinamis dan fitur suara di dalam repositori ini:
 
-**Prasyarat:**
-- Docker Desktop terinstal pada sistem operasi Windows.
-- OS Windows (karena build game berbasis Windows).
+1. **Sistem Pengenalan Suara (*Offline Voice Command*)**
+   - **Lokasi File:** `Source/Slash/Public/Voice/VoiceCommandComponent.h` dan `Source/Slash/Private/Voice/VoiceCommandComponent.cpp`
+   - **Fungsi:** Komponen C++ yang mengatur integrasi dengan pustaka *Vosk API*. Skrip ini bertugas menangkap audio mikrofon pemain, memproses *Noise Gate*, serta melakukan pencocokan kata secara *offline* untuk mengeksekusi *Skill* (seperti merapal sihir).
 
-**Langkah-langkah Build & Run:**
-1. Buka terminal/Command Prompt di direktori utama (root) repositori ini.
-2. Bangun (*build*) *image* Docker menggunakan perintah:
-   ```bash
-   docker build -t bloodline-of-shadows .
-   ```
-3. Jalankan *container* dari image yang telah dibuat:
-   ```bash
-   docker run -d -p 8080:8080 bloodline-of-shadows
-   ```
-*(Catatan: Sesuaikan perintah eksekusi di dalam `Dockerfile` dengan kebutuhan rilis server/game Anda).*
+2. **Logika Kecerdasan Buatan (*AI Behavior Tree Tasks*)**
+   - **Lokasi File:** Berada di dalam folder `Source/Slash/Public/AI/` dan `Source/Slash/Private/AI/` (Contoh: `BTT_MeleeAttack.cpp`, `BTT_FindTacticalPath.cpp`, `BTT_GetPatrolPos.cpp`)
+   - **Fungsi:** Berisi skrip logika yang digunakan oleh *Behavior Tree* di dalam mesin Unreal. Skrip ini menghitung keputusan NPC secara dinamis, seperti mengalkulasi titik patroli baru, mencari jalur serang, atau mengeksekusi animasi serangan (*Attack*).
+
+3. **Sistem Karakter Musuh (*Dynamic Enemy*)**
+   - **Lokasi File:** `Source/Slash/Public/Enemy/Enemy.h` dan `Source/Slash/Private/Enemy/Enemy.cpp`
+   - **Fungsi:** Merupakan kelas utama pembungkus (pawang) musuh. Di sini terdapat sistem komunikasi musuh dengan sensor pandangan (*Senses/Sight*), *Blackboard*, serta pengatur transisi animasi ketika mengejar atau terkena pukulan pemain.
 
 ---
 **Dibuat menggunakan Unreal Engine 5** | Dikembangkan oleh Vicky Marsdya Alviansyah
