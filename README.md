@@ -12,7 +12,7 @@
 ## 📥 Unduh & Mainkan Game (Playable Build)
 Karena ukuran *file build* game yang sangat besar (~8 GB), hasil *export/build* game tidak disertakan langsung di repositori Github ini. 
 Anda dapat mengunduh game yang sudah siap main (*Playable Windows Build*) melalui tautan Google Drive berikut:
-> **[🔗 Download Game (Google Drive) - KLIK DI SINI]((https://drive.google.com/drive/folders/1SlXV4_i_Ok62yisecdwkbQJUWEHpq7mv?usp=drive_link))**
+> **[🔗 Download Game (Google Drive) - KLIK DI SINI](https://drive.google.com/drive/folders/1SlXV4_i_Ok62yisecdwkbQJUWEHpq7mv?usp=drive_link)**
 
 ## 🎮 Panduan Penggunaan (Cara Bermain)
 1. Buka file *Executable* (contoh: `Slash.exe`) yang telah di-*build* (dikemas) untuk sistem operasi Windows.
